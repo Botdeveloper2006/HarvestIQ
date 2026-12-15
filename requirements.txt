@@ -1,0 +1,6 @@
+duckdb
+polars
+pandas
+pandera[pandas]
+streamlit
+pytest
