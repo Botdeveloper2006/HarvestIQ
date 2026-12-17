@@ -321,21 +321,18 @@ Forecasting is outside Release 1.0 and is not part of this design.
 
 ## 10. Decision Log
 
-The following rules have been confirmed by the client, Karthikeyan S:
+The following decisions have been confirmed by the client and are no longer open:
 
-| No. | Decision | Confirmed rule |
-|---|---|---|
-| 1 | Mixed lots | Mixed finger and bulb lots are counted as bulb, the lower grade. |
-| 2 | New crop | "New" means 2025–26. |
-| 3 | Old crop | "Old" means 2024–25. |
-| 4 | Curcumin priority | Use the CURCUMIN column first. Use remarks only when the column is blank. |
-| 5 | Finger market comparison | Compare finger transactions with the Erode modal price. |
-| 6 | Bulb market comparison | Compare bulb transactions with 88% of the Erode modal price. |
-| 7 | Separate comparisons | Finger and bulb prices must remain separately tagged. Never compare one type against the other type's price. |
+- Mixed finger and bulb lots are classified as bulb, the lower grade.
+- Curcumin is taken from the CURCUMIN column first. Remarks are used only when that column is blank.
+- "New" means 2025–26.
+- "Old" means 2024–25.
+- Finger is compared with the Erode modal price.
+- Bulb is compared with 88% of the Erode modal price.
+- Finger and bulb prices remain separately tagged and are never compared against each other.
 
-These decisions will be applied consistently in data cleaning, validation, price comparison and reporting.
+Any remaining unresolved assumptions will be recorded separately in the decision log.
 
-The date and client confirmation for these decisions will be recorded in the project decision log.
 
 ## 11. First Working Slice and Approval Boundary
 
