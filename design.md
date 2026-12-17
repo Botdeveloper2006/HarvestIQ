@@ -186,13 +186,19 @@ Validation will run every time the pipeline executes. A failed mandatory check w
 - Rates will be converted to a per-quintal basis before comparison.
 - Unclear units or values will be flagged rather than silently assumed.
 
-### 5.3 Crop and Curcumin Checks
 
-- Old crop: 2024–25.
-- New crop: 2025–26.
-- Polished and unpolished values will follow the records as written.
-- Unknown variety, grade or crop values will be listed for review.
-- Curcumin values found in the main column or remarks will be handled according to the confirmed decision. Conflicting values will be flagged until the rule is approved.
+### 5.3 Crop, Variety and Curcumin Checks
+
+- Old crop means 2024–25.
+- New crop means 2025–26.
+- Polished and unpolished values will follow the records.
+- Finger and bulb will be maintained as separate variety categories.
+- Mixed finger and bulb lots will be classified as bulb, the lower grade.
+- Unknown variety values will be flagged for review.
+- Curcumin will be taken from the CURCUMIN column whenever it is populated.
+- Remarks will be used as the curcumin source only when the CURCUMIN column is blank.
+- Values such as "high" will be retained as unverified text and not converted into a numeric percentage without confirmation.
+
 
 ### 5.4 Duplicate and Privacy Checks
 
@@ -255,25 +261,26 @@ The BRD specifies:
 
 The holding period starts from the purchase month and ends in the sale month. The exact month-count convention and start-date assumption will be recorded in the decision log.
 
+
 ## 7. Public Market Price Comparison
 
-Agmarknet will be the primary source for daily modal prices and arrivals for Erode and Nizamabad.
+Agmarknet will be the primary source for daily turmeric modal prices and arrivals for Erode and Nizamabad.
 
 The comparison process will:
 
-1. Retrieve daily public market data.
-2. Record the source and download date.
-3. Check missing dates and market records.
-4. Convert prices to rupees per quintal.
-5. Match transaction dates with the corresponding Erode modal price.
-6. Compare purchase and sale rates against the same-date market price.
+1. Retrieve daily public market data and record its source and download date.
+2. Check missing dates and market records.
+3. Convert public prices to rupees per quintal.
+4. Tag every transaction and reference price as Finger or Bulb.
+5. Compare finger transactions only with the Erode modal price for finger.
+6. Calculate the bulb reference price as 88% of the Erode modal price for the same date.
+7. Compare bulb transactions only with the bulb reference price.
+8. Never compare a finger transaction with a bulb price or a bulb transaction with a finger price.
 
-For variety comparison:
-- If public data reports finger and bulb separately, use the relevant variety price.
-- If separate bulb data is unavailable, use the Erode modal price for finger and 88% of the Erode modal price for bulb.
-- The method used will be stated in the analysis.
+If separate finger and bulb prices are not published, the agreed Erode modal and 88% rule will be applied and disclosed in the analysis.
 
 Missing public market dates will be reported and will not be silently filled.
+
 
 ## 8. Proposed Technology and Architecture
 
@@ -311,30 +318,24 @@ Forecasting is outside Release 1.0 and is not part of this design.
 | Personal information exposure | Use codes and keep raw files outside Git |
 | Unclear holding start date | Record the assumption in the decision log |
 
-## 10. Decision Log and Open Points
 
-The following client clarifications will be followed:
+## 10. Decision Log
 
-- Old crop is 2024–25 and new crop is 2025–26.
-- Polished and unpolished values follow the records.
-- Agmarknet is the primary market data source.
-- Erode modal price is used for same-date comparisons.
-- Finger and bulb comparison follows the agreed public-data availability rule.
-- Purchase cost, selling price, transport and other expenses will be shown separately.
-- Payment dates and amounts will follow the day books.
-- Outstanding amounts will be counted from the sale date.
-- Initial analysis will focus on profit and price comparison.
-- Initial report will be a simple one-page summary.
+The following rules have been confirmed by the client, Karthikeyan S:
 
-The following points require a documented decision or confirmation:
+| No. | Decision | Confirmed rule |
+|---|---|---|
+| 1 | Mixed lots | Mixed finger and bulb lots are counted as bulb, the lower grade. |
+| 2 | New crop | "New" means 2025–26. |
+| 3 | Old crop | "Old" means 2024–25. |
+| 4 | Curcumin priority | Use the CURCUMIN column first. Use remarks only when the column is blank. |
+| 5 | Finger market comparison | Compare finger transactions with the Erode modal price. |
+| 6 | Bulb market comparison | Compare bulb transactions with 88% of the Erode modal price. |
+| 7 | Separate comparisons | Finger and bulb prices must remain separately tagged. Never compare one type against the other type's price. |
 
-1. Classification of mixed finger and bulb lots.
-2. Treatment of unknown or blank crop-year values.
-3. Priority where curcumin appears in both the main column and remarks.
-4. Exact holding-period month-count and start-date assumption.
-5. Treatment of missing or incomplete expense and payment information.
+These decisions will be applied consistently in data cleaning, validation, price comparison and reporting.
 
-All decisions will be recorded with the reason, date and impact.
+The date and client confirmation for these decisions will be recorded in the project decision log.
 
 ## 11. First Working Slice and Approval Boundary
 
