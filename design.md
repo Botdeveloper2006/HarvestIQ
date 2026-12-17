@@ -189,16 +189,10 @@ Validation will run every time the pipeline executes. A failed mandatory check w
 
 ### 5.3 Crop, Variety and Curcumin Checks
 
-- Old crop means 2024–25.
-- New crop means 2025–26.
-- Polished and unpolished values will follow the records.
-- Finger and bulb will be maintained as separate variety categories.
-- Mixed finger and bulb lots will be classified as bulb, the lower grade.
-- Unknown variety values will be flagged for review.
-- Curcumin will be taken from the CURCUMIN column whenever it is populated.
-- Remarks will be used as the curcumin source only when the CURCUMIN column is blank.
-- Values such as "high" will be retained as unverified text and not converted into a numeric percentage without confirmation.
-
+- Mixed finger and bulb lots are classified as bulb, the lower grade.
+- "New" means 2025–26.
+- "Old" means 2024–25.
+- Curcumin is taken from the CURCUMIN column first. Remarks are used only when the column is blank.
 
 ### 5.4 Duplicate and Privacy Checks
 
@@ -262,26 +256,17 @@ The BRD specifies:
 The holding period starts from the purchase month and ends in the sale month. The exact month-count convention and start-date assumption will be recorded in the decision log.
 
 
-## 7. Public Market Price Comparison
+###7. Agmarknet-Specific Price Rules
 
-Agmarknet will be the primary source for daily turmeric modal prices and arrivals for Erode and Nizamabad.
+These adjustment rules apply only to Agmarknet public market data rows.
 
-The comparison process will:
-
-1. Retrieve daily public market data and record its source and download date.
-2. Check missing dates and market records.
-3. Convert public prices to rupees per quintal.
-4. Tag every transaction and reference price as Finger or Bulb.
-5. Compare finger transactions only with the Erode modal price for finger.
-6. Calculate the bulb reference price as 88% of the Erode modal price for the same date.
-7. Compare bulb transactions only with the bulb reference price.
-8. Never compare a finger transaction with a bulb price or a bulb transaction with a finger price.
-
-If separate finger and bulb prices are not published, the agreed Erode modal and 88% rule will be applied and disclosed in the analysis.
-
-Missing public market dates will be reported and will not be silently filled.
-
-
+- Finger reference price = Erode modal price.
+- Bulb reference price = 88% of Erode modal price.
+- These adjustments must never be applied to original client day-book purchase or sale rates.
+- Every transaction and reference price must be tagged as Finger or Bulb.
+- Finger transactions are compared only with Finger reference prices.
+- Bulb transactions are compared only with Bulb reference prices.
+  
 ## 8. Proposed Technology and Architecture
 
 The project will use the technology specified in the BRD:
@@ -301,39 +286,45 @@ A reviewer should be able to reproduce the outputs with one command.
 
 Forecasting is outside Release 1.0 and is not part of this design.
 
-## 9. Risks and Mitigation
+## 9. Risks and Limitations
 
-| Risk | Proposed handling |
+| Risk / Limitation | Handling Approach |
 |---|---|
-| Different date formats | Standardise and validate dates |
-| Different quantity units | Convert to quintals using documented rules |
-| Rate recorded per kg | Convert to per-quintal rates |
-| Duplicate or test rows | Set aside and record reasons |
-| Missing transaction values | Flag and report affected rows |
-| Missing Agmarknet dates | Report gaps without silent filling |
-| Finger and bulb not separately reported | Apply the client-confirmed comparison rule |
-| Mixed finger and bulb lots | Record as unresolved until the classification rule is confirmed |
-| Unknown crop-year values | Apply confirmed mapping or mark unknown |
-| Conflicting curcumin values | Record the issue and follow the confirmed rule |
-| Personal information exposure | Use codes and keep raw files outside Git |
-| Unclear holding start date | Record the assumption in the decision log |
+| Missing transaction records | Use only the supplied day-book files and document missing dates or records. |
+| Duplicate transactions | Identify duplicates and set them aside with a recorded reason. |
+| Mixed Finger and Bulb lots | Classify mixed lots as Bulb, the lower grade. |
+| Different quantity units | Convert quantities into quintals using documented conversion rules. |
+| Different rate units | Convert rates only where required and document the conversion. Preserve original client transaction rates. |
+| Curcumin information | Use the CURCUMIN column first. Use remarks only when the CURCUMIN column is blank. |
+| Missing public market prices | Record missing Agmarknet dates and do not invent prices. |
+| Finger and Bulb price differences | Keep Finger and Bulb separate. Never compare one type with the other. |
+| Public market price estimation | For Agmarknet rows, use Erode modal price for Finger and 88% of Erode modal price for Bulb when separate Bulb data is unavailable. |
+| Data privacy | Do not expose farmer names, phone numbers, or other personal information in reports, screenshots, or the repository. |
+| Limited historical data | Use only supplied records and document the available period and any gaps. |
 
+## 10. Client Clarifications and Decision Log
 
-## 10. Decision Log
+The following decisions were confirmed by the client and will be followed during the first working data slice.
 
-The following decisions have been confirmed by the client and are no longer open:
+| No. | Decision Area | Confirmed Client Decision |
+|---|---|---|
+| 1 | Transaction records | Day books are the transaction records. Focus on date, lot type, quantity, rate paid or received, buyer, and seller. |
+| 2 | Historical data | Use only the supplied records. Document missing dates or data gaps. |
+| 3 | Public market data | Agmarknet is the primary public market price source. |
+| 4 | Finger and Bulb classification | Keep Finger and Bulb as separate categories. Mixed lots are classified as Bulb, the lower grade. |
+| 5 | Crop year | New crop means 2025–26. Old crop means 2024–25. |
+| 6 | Polished and Unpolished | Follow the classification recorded in the original transaction records. |
+| 7 | Curcumin source | Use the CURCUMIN column first. Use remarks only when the CURCUMIN column is blank. |
+| 8 | Agmarknet Finger price | Use the Erode modal price for Finger. |
+| 9 | Agmarknet Bulb price | Use 88% of the Erode modal price for Bulb when separate Bulb data is unavailable. |
+| 10 | Scope of market price rules | The Erode modal and 88% rules apply only to Agmarknet rows. They must not change original day-book purchase or sale rates. Original transaction rates remain as recorded, subject only to documented unit conversions. |
+| 11 | Stock holding | Record the stock start-date assumption in the decision log. |
+| 12 | Profit calculation | Show purchase cost, selling price, transport cost, and other expenses separately. |
+| 13 | Payment tracking | Use payment dates and amounts as recorded. Calculate outstanding amounts from the sale date. |
 
-- Mixed finger and bulb lots are classified as bulb, the lower grade.
-- Curcumin is taken from the CURCUMIN column first. Remarks are used only when that column is blank.
-- "New" means 2025–26.
-- "Old" means 2024–25.
-- Finger is compared with the Erode modal price.
-- Bulb is compared with 88% of the Erode modal price.
-- Finger and bulb prices remain separately tagged and are never compared against each other.
+### First Working Data Slice Approval
 
-Any remaining unresolved assumptions will be recorded separately in the decision log.
-
-
+The client has approved the first working data slice. The team must remain within this approved scope and must not proceed with additional features or later project stages until the client confirms the next step.
 ## 11. First Working Slice and Approval Boundary
 
 The first working slice is planned to demonstrate:
