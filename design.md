@@ -354,4 +354,4 @@ Approval status: Pending
 
 Name: Project Team Lead
 
-Approval status: Approved
+Approval status: Approved for first working data slice
