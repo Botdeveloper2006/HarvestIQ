@@ -256,12 +256,12 @@ The BRD specifies:
 The holding period starts from the purchase month and ends in the sale month. The exact month-count convention and start-date assumption will be recorded in the decision log.
 
 
-###7. Agmarknet-Specific Price Rules
+### 7. Agmarknet-Specific Price Rules
 
 These adjustment rules apply only to Agmarknet public market data rows.
 
 - Finger reference price = Erode modal price.
-- Bulb reference price = 88% of Erode modal price.
+- Bulb reference price = 88% of Erode modal price when separate Bulb data is unavailable.
 - These adjustments must never be applied to original client day-book purchase or sale rates.
 - Every transaction and reference price must be tagged as Finger or Bulb.
 - Finger transactions are compared only with Finger reference prices.
