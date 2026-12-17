@@ -354,4 +354,4 @@ Approval status: Pending
 
 Name: Project Team Lead
 
-Approval status: Pending
+Approval status: Approved
