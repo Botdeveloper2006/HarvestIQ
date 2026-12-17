@@ -5,7 +5,7 @@
 **Project:** Turmeric Trading Analytics  
 **Prepared by:** HarvestIQ Project Team  
 **Status:** Submitted for client review and approval  
-**Date:** 19 December 2026
+**Date:** 17 December 2026
 
 ---
 
