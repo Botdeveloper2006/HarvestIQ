@@ -22,3 +22,7 @@ logs/
 # Sensitive local files
 *.xlsx
 *.xls
+
+# Local DuckDB database files
+*.duckdb
+*.wal
