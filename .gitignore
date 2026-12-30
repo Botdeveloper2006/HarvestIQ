@@ -1,7 +1,24 @@
+
+# Python environments and cache
 .venv/
+.venv-cache/
 __pycache__/
 .pytest_cache/
+*.py[cod]
+
+# Environment secrets
 .env
-data/raw/
-data/clean/
-.venv-cache/
+.env.*
+
+# Raw and processed client data
+Data/
+data/
+reports/
+
+# Logs
+logs/
+*.log
+
+# Sensitive local files
+*.xlsx
+*.xls
