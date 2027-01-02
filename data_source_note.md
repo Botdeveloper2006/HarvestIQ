@@ -13,6 +13,13 @@
 \- Source URL: https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi
 
 
+- Additional source: AGMARKNET official portal
+- Source URL: https://agmarknet.gov.in/
+- Report used: Market-wise Wholesale Arrivals Monthly Analysis
+- Commodity: Turmeric
+- Location: Erode, Tamil Nadu
+- Report period accessed: March 2026 to December 2026
+
 
 \## Download Date
 
@@ -22,27 +29,24 @@
 
 
 
-\## Markets and Commodity
+## Markets and Commodity
+
+- Commodity: Turmeric
+- Market: Erode, Tamil Nadu
+- Report: Market-wise Wholesale Arrivals Monthly Analysis
+- Available period in accessed report: March 2026 to December 2026
+- January and February 2026: Not available in the accessed report
+- 2025 data: Not available in the accessed report
 
 
 
-\- Commodity: Turmeric
+## Data Availability Limitation
 
-\- Market 1: Erode
-
-\- Market 2: Nizamabad
-
-\- Period: December 2025 to November 2026
-
-
-
-\## Missing Days
-
-
-
-\- Erode: Pending verification against downloaded public data.
-
-\- Nizamabad: Pending verification against downloaded public data.
+- The accessed monthly report does not provide 2025 figures.
+- January and February 2026 are not available in the accessed report.
+- Missing values have not been estimated or manually created.
+- Market names are recorded exactly as displayed in each monthly report.
+- Monthly arrivals data is separate from daily price data.
 
 
 
